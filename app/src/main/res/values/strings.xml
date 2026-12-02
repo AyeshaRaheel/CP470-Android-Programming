@@ -31,6 +31,11 @@
     <string name="fab_message">This is my own message</string>
     <string name="new_message_hint">New Message</string>
     <string name="custom_dialog_title">Set a new message</string>
+    <string name="weather_forecast">Weather Forecast</string>
+    <string name="weather_image">Current weather</string>
+    <string name="current_temp">Current temperature: %1$s</string>
+    <string name="min_temp">Min temperature: %1$s</string>
+    <string name="max_temp">Max temperature: %1$s</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>

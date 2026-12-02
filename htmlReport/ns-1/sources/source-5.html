@@ -1,0 +1,210 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MainActivity</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.androidassignments</a>
+</div>
+
+<h1>Coverage Summary for Class: MainActivity (com.example.androidassignments)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MainActivity</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/36)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.androidassignments;
+&nbsp;
+&nbsp;import android.app.Activity;
+&nbsp;import android.content.Intent;
+&nbsp;import android.os.Bundle;
+&nbsp;import android.util.Log;
+&nbsp;import android.widget.Button;
+&nbsp;import android.widget.Toast;
+&nbsp;
+&nbsp;import androidx.activity.EdgeToEdge;
+&nbsp;import androidx.appcompat.app.AppCompatActivity;
+&nbsp;import androidx.core.graphics.Insets;
+&nbsp;import androidx.core.view.ViewCompat;
+&nbsp;import androidx.core.view.WindowInsetsCompat;
+&nbsp;
+<b class="nc">&nbsp;public class MainActivity extends AppCompatActivity {</b>
+&nbsp;
+&nbsp;    private static final String ACTIVITY_NAME = &quot;MainActivity&quot;;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onCreate(Bundle savedInstanceState) {
+<b class="nc">&nbsp;        super.onCreate(savedInstanceState);</b>
+<b class="nc">&nbsp;        Log.i(ACTIVITY_NAME, &quot;In function: onCreate&quot;);</b>
+<b class="nc">&nbsp;        EdgeToEdge.enable(this);</b>
+<b class="nc">&nbsp;        setContentView(R.layout.activity_main);</b>
+<b class="nc">&nbsp;        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {</b>
+<b class="nc">&nbsp;            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());</b>
+<b class="nc">&nbsp;            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);</b>
+<b class="nc">&nbsp;            return insets;</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        Button button = findViewById(R.id.button);</b>
+<b class="nc">&nbsp;        button.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            Intent intent = new Intent(MainActivity.this, ListItemsActivity.class);</b>
+<b class="nc">&nbsp;            startActivityForResult(intent, 10);</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        Button startChatButton = findViewById(R.id.startChatButton);</b>
+<b class="nc">&nbsp;        startChatButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            Log.i(ACTIVITY_NAME, &quot;User clicked Start Chat&quot;);</b>
+<b class="nc">&nbsp;            Intent intent = new Intent(MainActivity.this, ChatWindow.class);</b>
+<b class="nc">&nbsp;            startActivity(intent);</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    // Shows the incoming message in a Toast.
+&nbsp;    private void print(String message) {
+<b class="nc">&nbsp;        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onActivityResult(int requestCode, int responseCode, Intent data) {
+<b class="nc">&nbsp;        super.onActivityResult(requestCode, responseCode, data);</b>
+<b class="nc">&nbsp;        if (requestCode == 10) {</b>
+<b class="nc">&nbsp;            Log.i(ACTIVITY_NAME, &quot;Returned to MainActivity.onActivityResult&quot;);</b>
+<b class="nc">&nbsp;            if (responseCode == Activity.RESULT_OK &amp;&amp; data != null) {</b>
+<b class="nc">&nbsp;                String messagePassed = data.getStringExtra(&quot;Response&quot;);</b>
+<b class="nc">&nbsp;                if (messagePassed != null) {</b>
+<b class="nc">&nbsp;                    print(getString(R.string.passed_message, messagePassed));</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onStart() {
+<b class="nc">&nbsp;        super.onStart();</b>
+<b class="nc">&nbsp;        Log.i(ACTIVITY_NAME, &quot;In function: onStart&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onResume() {
+<b class="nc">&nbsp;        super.onResume();</b>
+<b class="nc">&nbsp;        Log.i(ACTIVITY_NAME, &quot;In function: onResume&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onPause() {
+<b class="nc">&nbsp;        super.onPause();</b>
+<b class="nc">&nbsp;        Log.i(ACTIVITY_NAME, &quot;In function: onPause&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onStop() {
+<b class="nc">&nbsp;        super.onStop();</b>
+<b class="nc">&nbsp;        Log.i(ACTIVITY_NAME, &quot;In function: onStop&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onDestroy() {
+<b class="nc">&nbsp;        super.onDestroy();</b>
+<b class="nc">&nbsp;        Log.i(ACTIVITY_NAME, &quot;In function: onDestroy&quot;);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-10-28 23:44</div>
+</div>
+</body>
+</html>

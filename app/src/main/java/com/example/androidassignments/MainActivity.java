@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -48,9 +49,19 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, TestToolbar.class);
             startActivity(intent);
         });
+
+        Spinner citySpinner = findViewById(R.id.citySpinner);
+
+        Button weatherButton = findViewById(R.id.weatherButton);
+        weatherButton.setOnClickListener(v -> {
+            String city = citySpinner.getSelectedItem().toString();
+            Log.i(ACTIVITY_NAME, "User clicked Weather Forecast for " + city);
+            Intent intent = new Intent(MainActivity.this, WeatherForecast.class);
+            intent.putExtra("city", city);
+            startActivity(intent);
+        });
     }
 
-    // Shows the incoming message in a Toast.
     private void print(String message) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }

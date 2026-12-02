@@ -25,4 +25,9 @@
     <string name="camera_denied">کیمرے کی اجازت مسترد کر دی گئی</string>
     <string name="start_chat">چیٹ شروع کریں</string>
     <string name="send">بھیجیں</string>
+    <string name="weather_forecast">موسم کی پیشگوئی</string>
+    <string name="weather_image">موجودہ موسم</string>
+    <string name="current_temp">موجودہ درجہ حرارت: %1$s</string>
+    <string name="min_temp">کم سے کم درجہ حرارت: %1$s</string>
+    <string name="max_temp">زیادہ سے زیادہ درجہ حرارت: %1$s</string>
 </resources>
