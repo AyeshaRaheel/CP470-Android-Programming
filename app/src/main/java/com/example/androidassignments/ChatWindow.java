@@ -20,6 +20,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 
 public class ChatWindow extends AppCompatActivity {
 
@@ -52,6 +53,12 @@ public class ChatWindow extends AppCompatActivity {
         // If the FrameLayout exists, the tablet layout was loaded
         isTablet = findViewById(R.id.messageFrame) != null;
 
+        // Remove a message fragment left over from before the screen was rotated
+        Fragment oldFragment = getSupportFragmentManager().findFragmentById(R.id.messageFrame);
+        if (oldFragment != null) {
+            getSupportFragmentManager().beginTransaction().remove(oldFragment).commitNow();
+        }
+
         ChatDatabaseHelper dbHelper = new ChatDatabaseHelper(this);
         db = dbHelper.getWritableDatabase();
 
@@ -67,6 +74,9 @@ public class ChatWindow extends AppCompatActivity {
 
         sendButton.setOnClickListener(v -> {
             String message = textInput.getText().toString();
+            if (message.trim().isEmpty()) {
+                return;
+            }
 
             ContentValues values = new ContentValues();
             values.put(ChatDatabaseHelper.KEY_MESSAGE, message);
